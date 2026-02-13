@@ -1,0 +1,51 @@
+from aiogram import Bot, Dispatcher
+from aiogram.enums import ParseMode
+from aiogram.client.default import DefaultBotProperties
+import asyncio
+from aiogram.methods import DeleteWebhook
+from scheduler import run_status_scheduler
+from dotenv import load_dotenv
+import os
+from apscheduler.schedulers.asyncio import AsyncIOScheduler
+from apscheduler.triggers.interval import IntervalTrigger
+from functools import partial
+
+load_dotenv()
+
+
+async def main() -> None:
+    VMS_URL = os.getenv("VMS_URL")
+    BOT_TOKEN = os.getenv("BOT_TOKEN")
+    CHAT_ID = int(os.getenv("CHAT_ID"))
+    TZ = "Europe/Moscow"
+
+    bot = Bot(
+        token=BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML)
+    )
+    dp = Dispatcher()
+    await bot(DeleteWebhook(drop_pending_updates=True))
+
+    sched = AsyncIOScheduler(timezone=TZ)
+
+    try:
+        sched.start()
+
+        sched.add_job(
+            partial(run_status_scheduler, sched, VMS_URL, bot, CHAT_ID, TZ),
+            trigger=IntervalTrigger(minutes=10),
+            id="vms_status_job",
+            max_instances=1,
+            misfire_grace_time=60,
+            coalesce=True,
+            replace_existing = True
+        )
+
+        await dp.start_polling(bot)
+    finally:
+        if sched.running:
+            sched.shutdown(wait=False)
+        await bot.session.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
