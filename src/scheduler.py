@@ -1,8 +1,10 @@
 from datetime import datetime, time
 from zoneinfo import ZoneInfo
+
 from aiogram import Bot
-from fetch_status import fetch_vms_status
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
+
+from src.fetch_status import fetch_vms_status
 
 
 async def run_status_scheduler(

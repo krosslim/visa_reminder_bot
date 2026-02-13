@@ -1,16 +1,18 @@
-import logging
-from aiogram import Bot, Dispatcher
-from aiogram.enums import ParseMode
-from aiogram.client.default import DefaultBotProperties
 import asyncio
-from aiogram.methods import DeleteWebhook
-from scheduler import run_status_scheduler, start_check
-from dotenv import load_dotenv
+import logging
 import os
+import sys
+from functools import partial
+
+from aiogram import Bot, Dispatcher
+from aiogram.client.default import DefaultBotProperties
+from aiogram.enums import ParseMode
+from aiogram.methods import DeleteWebhook
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.triggers.interval import IntervalTrigger
-from functools import partial
-import sys
+from dotenv import load_dotenv
+
+from src.scheduler import run_status_scheduler, start_check
 
 load_dotenv()
 

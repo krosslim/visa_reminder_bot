@@ -1,4 +1,3 @@
-import asyncio
 import re
 from html import unescape
 from typing import Tuple
