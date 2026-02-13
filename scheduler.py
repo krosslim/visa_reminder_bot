@@ -18,7 +18,6 @@ async def run_status_scheduler(
         return
 
     match result:
-
         case (head_text, status_text) if time(20, 30) <= now < time(20, 40):
             return await bot.send_message(
                 chat_id=chat_id, text=f"<b>{head_text}</b>\n{status_text}"
@@ -33,3 +32,16 @@ async def run_status_scheduler(
             )
             sched.remove_all_jobs()
             return
+
+
+async def start_check(url: str, bot: Bot, chat_id: int) -> None:
+    result = await fetch_vms_status(url)
+    if result is None:
+        await bot.send_message(
+            chat_id=chat_id, text="Не удалось получить данные из сайта VMS"
+        )
+    else:
+        head_text, status_text = result
+        await bot.send_message(
+            chat_id=chat_id, text=f"<b>{head_text}</b>\n{status_text}"
+        )
