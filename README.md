@@ -1,20 +1,34 @@
-## Visa Reminder Bot
+# Visa Reminder Bot
 
-```
-# 1. clone repo
-https://github.com/krosslim/visa_reminder_bot.git
+Бот для получения статуса рассмотрения заявки на выдачу визы в VMS (Италия)<br>
+Возвращает статус при запуске бота и раз в сутки в 20:30 по мск<br>
+При получении статуса отличного от `Документы переданы в Консульство` возвращает статус и останавливается
 
-# 2. cp env from example
+### Быстрый запуск
 
-cp .env.example .env
+1. Склонируйте репозиторий:
+   ```sh
+   git clone https://github.com/krosslim/visa_reminder_bot.git
+   cd visa_reminder_bot
+   ```
 
-# 3. build 
+2. Создайте файл `.env` из шаблона:
+   ```sh
+   cp .env.example .env
+   ```
+   | Переменная               | Описание                                                       | Обязательность |
+   |--------------------------|----------------------------------------------------------------|----------------|
+   | `VMS_URL`                | Ссылка на отслеживание, полученная по QR-code в договоре с VMS | Да             |
+   | `BOT_TOKEN`              | Токен Telegram-бота, полученный от @BotFather                  | Да             |
+   | `CHAT_ID`                | ID чата, в который бот будет присылать статус                  | Да             |
 
-docker compose build
 
-# 4. up
+3. Соберите:
+   ```sh
+   docker compose build
+   ```
 
-docker compose up -d
-
-
-```
+4. Запустите:
+   ```sh
+   docker compose up -d
+   ```
